@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Wonishka | Luxury & Comfort</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Cinzel:wght@400;600&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+    /* === ROOT & RESET === */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --gold: #d4af37; --gold-light: #e8c56a; --gold-dark: #a88b2f;
+      --dark: #0a0a0a; --dark-light: #1a1a1a; --light: #f8f8f8;
+      --text: #666; --white: #ffffff;
+      --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    body { font-family: 'Cormorant Garamond', serif; color: var(--dark); background: var(--white); line-height: 1.8; overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1600px; margin: 0 auto; padding: 0 80px; }
+    @media (max-width: 768px) { .container { padding: 0 20px; } }
+
+    /* === TYPOGRAPHY === */
+    .text-uppercase { text-transform: uppercase; }
+    .letter-spacing { letter-spacing: 2px; }
+    .cinzel { font-family: 'Cinzel', serif; }
+    .montserrat { font-family: 'Montserrat', sans-serif; }
+
+    /* === TOPBAR === */
+    .topbar {
+      background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+      color: var(--gold);
+      padding: 12px 0;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    }
+    .topbar .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+    .topbar-left, .topbar-right { display: flex; gap: 30px; flex-wrap: wrap; }
+    .topbar-item { display: flex; align-items: center; gap: 10px; opacity: 0.9; }
+    .topbar-right a { color: var(--gold); transition: var(--transition); }
+    .topbar-right a:hover { color: var(--gold-light); }
+
+    /* === NAVBAR === */
+    .navbar {
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(30px);
+      box-shadow: 0 4px 40px rgba(0,0,0,0.06);
+      position: sticky; top: 0; z-index: 1000; transition: var(--transition);
+    }
+    .navbar.scrolled { background: rgba(255, 255, 255, 0.95); box-shadow: 0 8px 50px rgba(0,0,0,0.12); }
+    .nav-container { display: flex; justify-content: space-between; align-items: center; height: 100px; padding: 0 80px; }
+    .logo img { height: 60px; width: auto; }
+    .nav-menu { display: flex; list-style: none; gap: 50px; align-items: center; }
+    .nav-menu a {
+      color: #2a2a2a; font-weight: 400; font-size: 14px; letter-spacing: 1.5px;
+      text-transform: uppercase; font-family: 'Montserrat', sans-serif;
+      position: relative; transition: var(--transition);
+    }
+    .nav-menu a::after {
+      content: ''; position: absolute; bottom: -8px; left: 50%; width: 0; height: 1px;
+      background: var(--gold); transition: var(--transition); transform: translateX(-50%);
+    }
+    .slide {
+  position: relative; /* important for absolute positioning of the image */
+  width: 100%;
+  height: 100vh; /* full screen height, adjust as needed */
+  overflow: hidden;
+}
+
+.slide-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* fills the container without distortion */
+  z-index: -1; /* ensures text is visible above the image */
+}
+
+.slide-content {
+  position: relative; /* keeps content above the image */
+  z-index: 1;
+  color: white; /* make text visible */
+  padding: 2rem;
+}
+
+    .nav-menu a:hover::after, .nav-menu a.active::after { width: 100%; }
+    .nav-menu a:hover, .nav-menu a.active { color: var(--gold); }
+    .contact-btn {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: var(--dark) !important; padding: 16px 40px !important; border-radius: 4px;
+      font-weight: 500; box-shadow: 0 6px 25px rgba(212, 175, 55, 0.3); transition: var(--transition);
+    }
+    .contact-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(212, 175, 55, 0.45); }
+    .hamburger { display: none; flex-direction: column; gap: 6px; cursor: pointer; padding: 8px; }
+    .hamburger span { width: 28px; height: 2px; background: var(--gold); transition: var(--transition); border-radius: 2px; }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(8px, 8px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -6px); }
+
+    /* === SLIDER === */
+    .slider { position: relative; height: 100vh; overflow: hidden; }
+    .slide {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      opacity: 0; visibility: hidden; transition: opacity 1.5s ease;
+      background-size: cover; background-position: center;
+    }
+    .slide.active { opacity: 1; visibility: visible; }
+    .slide::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,0,0,0.4), rgba(0,0,0,0.7)); z-index: 1; }
+    .slide-content {
+      position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center; padding: 0 20px; color: var(--white);
+    }
+    .slide-ornament { font-size: 22px; margin-bottom: 15px; opacity: 0.8; }
+    .slide-subtitle { font-size: 14px; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 20px; font-family: 'Montserrat', sans-serif; font-weight: 300; }
+    .slide-title { font-size: 80px; font-weight: 300; line-height: 1.1; margin-bottom: 25px; letter-spacing: 3px; font-family: 'Cinzel', serif; }
+    .slide-divider { width: 80px; height: 1px; background: var(--gold); margin: 30px auto; opacity: 0.7; }
+    .slide-description { font-size: 20px; max-width: 700px; margin: 0 auto 40px; font-weight: 300; font-family: 'Montserrat', sans-serif; }
+    .slide-cta {
+      display: inline-block; padding: 16px 48px; border: 2px solid var(--gold);
+      color: var(--white); font-family: 'Montserrat', sans-serif; font-size: 12px;
+      letter-spacing: 3px; text-transform: uppercase; border-radius: 4px; transition: var(--transition);
+    }
+    .slide-cta:hover { background: var(--gold); color: var(--dark); transform: translateY(-4px); box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4); }
+    .slider-nav { position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%); display: flex; gap: 15px; z-index: 10; }
+    .slider-dot {
+      width: 12px; height: 12px; border-radius: 50%; background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.5); cursor: pointer; transition: var(--transition);
+    }
+    .slider-dot:hover { border-color: var(--gold); transform: scale(1.2); }
+    .slider-dot.active { background: var(--gold); border-color: var(--gold); width: 40px; border-radius: 20px; }
+    .slider-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%); width: 60px; height: 60px;
+      background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.3); font-size: 28px; display: flex;
+      align-items: center; justify-content: center; border-radius: 50%; cursor: pointer;
+      transition: var(--transition); z-index: 10;
+    }
+    .slider-arrow:hover { background: var(--gold); border-color: var(--gold); color: var(--dark); }
+    .slider-arrow.prev { left: 60px; }
+    .slider-arrow.next { right: 60px; }
+    @media (max-width: 768px) {
+      .slide-title { font-size: 48px; }
+      .slide-description { font-size: 16px; }
+      .slider-arrow { width: 50px; height: 50px; font-size: 22px; }
+      .slider-arrow.prev { left: 15px; }
+      .slider-arrow.next { right: 15px; }
+    }
+
+    /* === SECTION STYLES === */
+    .section { padding: 120px 0; }
+    .section-header { text-align: center; margin-bottom: 80px; }
+    .section-ornament { font-size: 20px; color: var(--gold); margin-bottom: 15px; }
+    .section-subtitle { font-size: 13px; letter-spacing: 4px; color: var(--gold); font-family: 'Montserrat', sans-serif; margin-bottom: 15px; }
+    .section-title { font-size: 58px; font-weight: 300; font-family: 'Cinzel', serif; color: var(--dark); margin-bottom: 20px; }
+    .section-divider { width: 80px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 25px auto; }
+    .section-description { font-size: 19px; color: var(--text); max-width: 800px; margin: 0 auto; line-height: 1.9; font-family: 'Montserrat', sans-serif; }
+
+    /* === ROOMS GRID === */
+    .rooms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 40px; }
+    .room-card { background: #fff; border: 1px solid rgba(0,0,0,0.08); overflow: hidden; border-radius: 8px; transition: var(--transition); }
+    .room-card:hover { transform: translateY(-12px); box-shadow: 0 25px 70px rgba(0,0,0,0.15); }
+    .room-image { height: 320px; background-size: cover; background-position: center; position: relative; }
+    .room-image::after { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.3); opacity: 1; transition: var(--transition); }
+    .room-card:hover .room-image::after { opacity: 0; }
+    .room-info { padding: 35px; }
+    .room-name { font-size: 30px; font-family: 'Cinzel', serif; margin-bottom: 15px; color: var(--dark); }
+    .room-features { display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 20px; font-size: 13px; color: var(--text); font-family: 'Montserrat', sans-serif; letter-spacing: 1px; }
+    .room-description { font-size: 17px; color: var(--text); margin-bottom: 25px; font-family: 'Montserrat', sans-serif; }
+    .room-price { font-size: 34px; color: var(--gold); font-family: 'Cinzel', serif; margin-bottom: 20px; }
+    .room-price span { font-size: 15px; color: var(--text); font-family: 'Montserrat', sans-serif; }
+    .room-btn {
+      display: block; width: 100%; padding: 14px; background: var(--gold);
+      color: var(--dark); text-align: center; font-family: 'Montserrat', sans-serif;
+      font-size: 12px; letter-spacing: 2px; text-transform: uppercase; font-weight: 500;
+      border-radius: 4px; transition: var(--transition);
+    }
+    .room-btn:hover { background: var(--gold-dark); color: #fff; transform: translateY(-2px); }
+
+    /* === ABOUT SECTION === */
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; text-align: center;
+    }
+    .stat-item h3 { font-size: 60px; color: var(--gold); font-family: 'Cinzel', serif; margin-bottom: 10px; }
+    .stat-item p { font-size: 16px; color: var(--text); font-family: 'Montserrat', sans-serif; text-transform: uppercase; letter-spacing: 2px; }
+
+    /* === GALLERY === */
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .gallery-item {
+      height: 280px; background-size: cover; background-position: center;
+      position: relative; border-radius: 8px; overflow: hidden; cursor: pointer; transition: var(--transition);
+    }
+    .gallery-item::after { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.5); opacity: 0; transition: var(--transition); }
+    .gallery-item:hover::after { opacity: 1; }
+    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; height: auto; }
+
+    /* === AMENITIES === */
+    .amenities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; margin-top: 60px; }
+    .amenity-item { text-align: center; padding: 30px; transition: var(--transition); }
+    .amenity-item:hover { transform: translateY(-8px); }
+    .amenity-icon { font-size: 50px; margin-bottom: 20px; color: var(--gold); }
+    .amenity-title { font-size: 26px; font-family: 'Cinzel', serif; margin-bottom: 15px; }
+    .amenity-description { font-size: 16px; color: var(--text); font-family: 'Montserrat', sans-serif; }
+
+    /* === OFFERS === */
+    .offers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; margin-top: 60px; }
+    .offer-card {
+      border: 1px solid rgba(0,0,0,0.1); padding: 40px; position: relative; overflow: hidden;
+      border-radius: 8px; transition: var(--transition);
+    }
+    .offer-card:hover { transform: translateY(-10px); box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+    .offer-badge {
+      position: absolute; top: 20px; right: 20px; background: var(--gold); color: var(--dark);
+      padding: 8px 20px; font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 1px;
+      text-transform: uppercase; font-weight: 600; border-radius: 4px;
+    }
+    .offer-card h3 { font-size: 32px; font-family: 'Cinzel', serif; margin-bottom: 20px; color: var(--dark); }
+    .offer-card p { font-size: 16px; color: var(--text); line-height: 1.8; margin-bottom: 25px; font-family: 'Montserrat', sans-serif; }
+    .offer-features { list-style: none; margin-bottom: 30px; }
+    .offer-features li {
+      padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.05);
+      font-family: 'Montserrat', sans-serif; font-size: 14px; color: var(--text);
+    }
+    .offer-price { font-size: 36px; color: var(--gold); font-family: 'Cinzel', serif; margin-bottom: 25px; }
+    .offer-price del { font-size: 16px; color: var(--text); text-decoration: line-through; margin-left: 10px; }
+
+    /* === FOOTER === */
+    .footer { background: var(--dark); color: #ccc; padding: 100px 0 40px; }
+    .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 50px; margin-bottom: 60px; }
+    .footer-section h3 { font-size: 22px; font-family: 'Cinzel', serif; color: var(--gold); margin-bottom: 25px; }
+    .footer-section p, .footer-section a { font-family: 'Montserrat', sans-serif; font-size: 14px; line-height: 2; color: rgba(255,255,255,0.7); }
+    .footer-section a:hover { color: var(--gold); padding-left: 4px; }
+    .social-links { display: flex; gap: 15px; margin-top: 20px; }
+    .social-links a {
+      width: 40px; height: 40px; border: 1.5px solid var(--gold); display: flex;
+      align-items: center; justify-content: center; border-radius: 50%; font-size: 18px;
+      transition: var(--transition);
+    }
+    .social-links a:hover { background: var(--gold); color: var(--dark); }
+    .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; color: rgba(255,255,255,0.5); letter-spacing: 1px; }
+
+    /* === MOBILE === */
+    @media (max-width: 768px) {
+      .nav-container { padding: 0 20px; height: 80px; }
+      .logo img { height: 50px; }
+      .hamburger { display: flex; }
+      .nav-menu {
+        position: fixed; top: 80px; left: -100%; width: 100%; height: calc(100vh - 80px);
+        background: rgba(10,10,10,0.98); backdrop-filter: blur(20px); flex-direction: column;
+        justify-content: flex-start; padding: 60px 0; transition: left 0.5s ease; gap: 0;
+      }
+      .nav-menu.active { left: 0; }
+      .nav-menu li { width: 100%; padding: 20px 0; text-align: center; }
+      .nav-menu a { color: #fff; font-size: 16px; }
+      .section { padding: 80px 0; }
+      .section-title { font-size: 42px; }
+      .rooms-grid, .gallery-grid, .offers-grid { grid-template-columns: 1fr; }
+      .gallery-item:nth-child(1) { grid-column: span 1; grid-row: span 1; }
+    }
+    .gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.gallery-item {
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* same as background-size: cover */
+  display: block;
+  transition: transform 0.3s;
+}
+
+.gallery-item img:hover {
+  transform: scale(1.05); /* optional zoom effect on hover */
+}
+    </style>
+  </head>
+  <body>
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="container">
+        <div class="topbar-left">
+          <div class="topbar-item">Email: hotelwonishka@gmail.com</div>
+          <div class="topbar-item">Phone: +977 9851225777</div>
+        </div>
+        <div class="topbar-right">
+          <a href="#">Book Rooms</a>
+          <a href="#">Order Food</a>
+          <a href="#">Services</a>
+        </div>
+      </div>
+    </div>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-container container">
+        <a href="#" class="logo">
+          <img src="/images/weblogo.png" alt="Hotel Wonishka">
+        </a>
+        <ul class="nav-menu" id="navMenu">
+          <li>
+            <a href="#home" class="active">Home</a>
+          </li>
+          <li>
+            <a href="#about">About</a>
+          </li>
+          <li>
+            <a href="#rooms">Rooms</a>
+          </li>
+          <li>
+            <a href="#dining">Dining</a>
+          </li>
+          <li>
+            <a href="#spa">Services</a>
+          </li>
+          <li>
+            <a href="contact.html">Contact</a>
+          </li>
+          <li>
+            <a href="book.html" class="contact-btn">Book Now</a>
+          </li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+    <!-- SLIDER -->
+    <section class="slider" id="home">
+      <div class="slide active">
+        <img src="images/wonishka3.jpeg" alt="Hotel Wonishka" class="slide-img">
+        <div class="slide-content">
+          <div class="slide-ornament">✦ ✦ ✦</div>
+          <div class="slide-subtitle">Welcome to Hotel Wonishka</div>
+          <h1 class="slide-title">Where Hospitality
+            <br>Meets Excellence
+          </h1>
+          <div class="slide-divider"></div>
+          <p class="slide-description">Celebrate your freedom with unmatched luxury and care.</p>
+          <a href="#rooms" class="slide-cta">Discover Rooms</a>
+        </div>
+      </div>
+      <div class="slide" style="background-image: url('https://images.pexels.com/photos/1743231/pexels-photo-1743231.jpeg');">
+        <div class="slide-content">
+          <div class="slide-ornament">✦ ✦ ✦</div>
+          <div class="slide-subtitle">Hygienic & Nutritious</div>
+          <h1 class="slide-title">Culinary Journey
+            <br>Awaits You
+          </h1>
+          <div class="slide-divider"></div>
+          <p class="slide-description">Savor flavors crafted with love and precision.</p>
+          <a href="menu.html" class="slide-cta">Explore Menu</a>
+        </div>
+      </div>
+      <div class="slide" style="background-image: url('https://images.pexels.com/photos/1743229/pexels-photo-1743229.jpeg');">
+        <div class="slide-content">
+          <div class="slide-ornament">✦ ✦ ✦</div>
+          <div class="slide-subtitle">Unforgettable Stays</div>
+          <h1 class="slide-title">Service
+            <br>Beyond Compare
+          </h1>
+          <div class="slide-divider"></div>
+          <p class="slide-description">Every moment designed to be memorable.</p>
+          <a href="book.html" class="slide-cta">Book Now</a>
+        </div>
+      </div>
+      <button class="slider-arrow prev">‹</button>
+      <button class="slider-arrow next">›</button>
+      <div class="slider-nav">
+        <span class="slider-dot active" data-slide="0"></span>
+        <span class="slider-dot" data-slide="1"></span>
+        <span class="slider-dot" data-slide="2"></span>
+      </div>
+    </section>
+    <!-- ROOMS -->
+    <section class="section" id="rooms">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-ornament">✦ ✦ ✦</div>
+          <div class="section-subtitle">Accommodations</div>
+          <h2 class="section-title">Our Luxurious Rooms</h2>
+          <div class="section-divider"></div>
+          <p class="section-description">Comfort, elegance, and modern amenities in every room.</p>
+        </div>
+        <div class="rooms-grid">
+          <div class="room-card">
+            <div class="room-image" style="background-image: url('https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+            <div class="room-info">
+              <h3 class="room-name">Master Suite</h3>
+              <div class="room-features">
+                <span>King Bed</span>
+                <span>Balcony</span>
+                <span>Attached Bath</span>
+                <span>AC</span>
+              </div>
+              <p class="room-description">Spacious suite with panoramic views and premium furnishings.</p>
+              <div class="room-price">NPR 2,000
+                <span>/ night</span>
+              </div>
+              <a href="book.html" class="room-btn">Book Now</a>
+            </div>
+          </div>
+          <div class="room-card">
+            <div class="room-image" style="background-image: url('https://cdn.pixabay.com/photo/2020/02/01/06/12/upholstery-4809588_1280.jpg');"></div>
+            <div class="room-info">
+              <h3 class="room-name">Deluxe Double</h3>
+              <div class="room-features">
+                <span>2 Queen Beds</span>
+                <span>City View</span>
+                <span>Work Desk</span>
+              </div>
+              <p class="room-description">Perfect for families or business travelers seeking comfort.</p>
+              <div class="room-price">NPR 1,500
+                <span>/ night</span>
+              </div>
+              <a href="book.html" class="room-btn">Book Now</a>
+            </div>
+          </div>
+          <div class="room-card">
+            <div class="room-image" style="background-image: url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+            <div class="room-info">
+              <h3 class="room-name">Standard Room</h3>
+              <div class="room-features">
+                <span>Queen Bed</span>
+                <span>Free Wi-Fi</span>
+                <span>Room Service</span>
+              </div>
+              <p class="room-description">Cozy and affordable with all essential amenities.</p>
+              <div class="room-price">NPR 1,200
+                <span>/ night</span>
+              </div>
+              <a href="book.html" class="room-btn">Book Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ABOUT -->
+    <section class="section" id="about" style="background: var(--light);">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-ornament">✦ ✦ ✦</div>
+          <div class="section-subtitle">Our Story</div>
+          <h2 class="section-title">About Hotel Wonishka</h2>
+          <div class="section-divider"></div>
+          <p class="section-description">A legacy of hospitality, comfort, and unforgettable experiences in the heart of Nepalgunj.</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <h3>1+</h3>
+            <p>Years of Excellence</p>
+          </div>
+          <div class="stat-item">
+            <h3>15+</h3>
+            <p>Double Beds</p>
+          </div>
+          <div class="stat-item">
+            <h3>50+</h3>
+            <p>Happy Guests</p>
+          </div>
+          <div class="stat-item">
+            <h3>5+</h3>
+            <p>Single Rooms</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- DINING -->
+    <section class="section" id="dining">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-ornament">✦ ✦ ✦</div>
+          <div class="section-subtitle">Hotel Wonishka Menu</div>
+          <h2 class="section-title">Our Culinary Delights</h2>
+          <div class="section-divider"></div>
+          <p class="section-description">Fresh, local, and globally inspired dishes prepared with passion.</p>
+        </div>
+        <div class="rooms-grid">
+          <div class="room-card">
+            <div class="room-image" style="background-image: url('https://images.pexels.com/photos/28445593/pexels-photo-28445593.jpeg');"></div>
+            <div class="room-info">
+              <h3 class="room-name">Momo</h3>
+              <div class="room-features">
+                <span>Chicken</span>
+                <span>Buff</span>
+                <span>Veg</span>
+              </div>
+              <p class="room-description">Steamed or fried, served with spicy chutney.</p>
+              <a href="menu.html" class="room-btn">View Menu</a>
+            </div>
+          </div>
+          <div class="room-card">
+            <div class="room-image" style="background-image: url('https://images.pexels.com/photos/2664216/pexels-photo-2664216.jpeg');"></div>
+            <div class="room-info">
+              <h3 class="room-name">Chowmein</h3>
+              <div class="room-features">
+                <span>Chicken</span>
+                <span>Buff</span>
+                <span>Veg</span>
+              </div>
+              <p class="room-description">Wok-tossed noodles with fresh vegetables.</p>
+              <a href="menu.html" class="room-btn">View Menu</a>
+            </div>
+          </div>
+          <div class="room-card">
+            <div class="room-image" style="background-image: url('https://images.pexels.com/photos/5848524/pexels-photo-5848524.jpeg');"></div>
+            <div class="room-info">
+              <h3 class="room-name">Sekuwa</h3>
+              <div class="room-features">
+                <span>Buff</span>
+                <span>Mutton</span>
+              </div>
+              <p class="room-description">Grilled to perfection with Himalayan spices.</p>
+              <a href="menu.html" class="room-btn">View Menu</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- SERVICES (SPA & WELLNESS) -->
+    <section class="section" id="spa" style="background: var(--light);">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-ornament">✦ ✦ ✦</div>
+          <div class="section-subtitle">Complimentary</div>
+          <h2 class="section-title">Our Services</h2>
+          <div class="section-divider"></div>
+          <p class="section-description">Everything you need for a perfect stay — free of charge.</p>
+        </div>
+        <div class="amenities-grid">
+          <div class="amenity-item">
+            <div class="amenity-icon">Wi-Fi</div>
+            <h3 class="amenity-title">Free Wi-Fi</h3>
+            <p class="amenity-description">High-speed internet in all areas.</p>
+          </div>
+          <div class="amenity-item">
+            <div class="amenity-icon">Bathroom</div>
+            <h3 class="amenity-title">Attached Bathroom</h3>
+            <p class="amenity-description">With hot water and premium toiletries.</p>
+          </div>
+          <div class="amenity-item">
+            <div class="amenity-icon">Laundry</div>
+            <h3 class="amenity-title">Laundry Service</h3>
+            <p class="amenity-description">Complimentary for all guests.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- OFFERS -->
+    <section class="section" id="offers">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-ornament">✦ ✦ ✦</div>
+          <div class="section-subtitle">Exclusive Deals</div>
+          <h2 class="section-title">Special Offers & Packages</h2>
+          <div class="section-divider"></div>
+          <p class="section-description">Limited-time deals for an unforgettable stay.</p>
+        </div>
+        <div class="offers-grid">
+          <div class="offer-card">
+            <div class="offer-badge">Save 25%</div>
+            <h3>Big Combo</h3>
+            <p>Deluxe room, meals, bar access, and more.</p>
+            <ul class="offer-features">
+              <li>3 Nights</li>
+              <li>All Meals Included</li>
+              <li>Terrace Access</li>
+              <li>Free Water</li>
+            </ul>
+            <div class="offer-price">NPR 3,500
+              <del>NPR 5,000</del>
+            </div>
+            <a href="#" class="room-btn">Book Package</a>
+          </div>
+          <div class="offer-card">
+            <div class="offer-badge">Save 30%</div>
+            <h3>Family Time</h3>
+            <p>Make memories with loved ones.</p>
+            <ul class="offer-features">
+              <li>3 Master Bedrooms</li>
+              <li>Kids Activities</li>
+              <li>Free Terrace</li>
+              <li>Airport Transfer</li>
+            </ul>
+            <div class="offer-price">NPR 4,500
+              <del>NPR 6,500</del>
+            </div>
+            <a href="#" class="room-btn">Book Package</a>
+          </div>
+          <div class="offer-card">
+            <div class="offer-badge">Save 20%</div>
+            <h3>Extended Stay</h3>
+            <p>7 nights of pure relaxation.</p>
+            <ul class="offer-features">
+              <li>7 Nights</li>
+              <li>Bar Discounts</li>
+              <li>Yoga Sessions</li>
+              <li>Nutritious Meals</li>
+            </ul>
+            <div class="offer-price">NPR 5,000
+              <del>NPR 6,250</del>
+            </div>
+            <a href="#" class="room-btn">Book Package</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- GALLERY -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-ornament">✦ ✦ ✦</div>
+          <div class="section-subtitle">Our Journey</div>
+          <h2 class="section-title">Explore Our Gallery</h2>
+          <div class="section-divider"></div>
+          <p class="section-description">Moments captured with our cherished guests.</p>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <img src="images/hotelmain.jpeg" alt="Gallery Image 1">
+          </div>
+          <div class="gallery-item">
+            <img src="images/wonishka1.jpeg" alt="Gallery Image 2">
+          </div>
+          <div class="gallery-item">
+            <img src="images/wonishka2.jpeg" alt="Gallery Image 3">
+          </div>
+          <div class="gallery-item">
+            <img src="images/hotel1.jpeg" alt="Gallery Image 4">
+          </div>
+          <div class="gallery-item">
+            <img src="images/hotel2.jpeg" alt="Gallery Image 5">
+          </div>
+          <div class="gallery-item">
+            <img src="images/wonishka3.jpeg" alt="Gallery Image 6">
+          </div>
+          <div class="gallery-item">
+            <img src="images/wonishka4.jpeg" alt="Gallery Image 7">
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- AMENITIES -->
+    <section class="section" id="amenities">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-ornament">✦ ✦ ✦</div>
+          <div class="section-subtitle">Quality Facilities</div>
+          <h2 class="section-title">Top Amenities</h2>
+          <div class="section-divider"></div>
+          <p class="section-description">Everything you need for a comfortable and memorable stay.</p>
+        </div>
+        <div class="amenities-grid">
+          <div class="amenity-item">
+            <h3 class="amenity-title">Premium Bar
+              <span style="font-size: 50px;">🍹</span>
+            </h3>
+            <p class="amenity-description">Wide selection of drinks and cocktails.</p>
+          </div>
+          <div class="amenity-item">
+            <h3 class="amenity-title">Restaurant
+              <span style="font-size: 50px;">☕</span>
+            </h3>
+            <p class="amenity-description">Fresh, local, and international cuisine.</p>
+          </div>
+          <div class="amenity-item">
+            <h3 class="amenity-title">AC Rooms</h3>
+            <p class="amenity-description">Cool comfort in every room.</p>
+          </div>
+          <div class="amenity-item">
+            <h3 class="amenity-title">Meeting Rooms</h3>
+            <p class="amenity-description">For business and events.</p>
+          </div>
+          <div class="amenity-item">
+            <h3 class="amenity-title">Cable TV
+              <span style="font-size: 50px;">🖥️</span>
+            </h3>
+            <p class="amenity-description">Entertainment at your fingertips.</p>
+          </div>
+          <div class="amenity-item">
+            <h3 class="amenity-title">Coffee Maker
+              <span style="font-size: 50px;">🍵
+                <span></span>
+              </h3>
+              <p class="amenity-description">Fresh brew anytime.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- FOOTER -->
+      <footer class="footer" id="contact">
+        <div class="container">
+          <div class="footer-content">
+            <div class="footer-section">
+              <h3>Hotel Wonishka</h3>
+              <p>Your home away from home in Nepalgunj.</p>
+              <div class="social-links">
+                <a href="#">X</a>
+                <a href="#">f</a>
+                <a href="#">in</a>
+              </div>
+            </div>
+            <div class="footer-section">
+              <h3>Quick Links</h3>
+              <a href="index.html">Home</a>
+              <a href="#about">About</a>
+              <a href="#rooms">Rooms</a>
+              <a href="#dining">Dining</a>
+              <a href="#spa">Services</a>
+              <a href="#offers">Offers</a>
+              <a href="contact.html">Contact Us</a>
+            </div>
+            <div class="footer-section">
+              <h3>Contact Us</h3>
+              <p>
+                <strong>Location:</strong> Hotel Wonishka, Nepalgunj
+              </p>
+              <p>
+                <strong>Phone:</strong> +977 9851225777
+              </p>
+              <p>
+                <strong>Email:</strong> hotelwonishka@gmail.com
+              </p>
+            </div>
+            <div class="footer-section">
+              <h3>Newsletter</h3>
+              <p>Stay updated with our latest offers.</p>
+              <form style="margin-top: 20px;">
+                <input type="email" placeholder="Your email" style="width:100%; padding:12px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); color:#fff; margin-bottom:10px; font-family:'Montserrat',sans-serif;">
+                <button type="submit" style="width:100%; padding:12px; background:var(--gold); border:none; color:var(--dark); cursor:pointer; font-family:'Montserrat',sans-serif; letter-spacing:2px; text-transform:uppercase; font-size:12px; font-weight:500;">Subscribe</button>
+              </form>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <p>&copy; 2025 Hotel Wonishka. All Rights Reserved.</p>
+          </div>
+        </div>
+      </footer>
+      <script>
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('navMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    });
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+      });
+    });
+
+    // Slider
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.slider-dot');
+
+    function showSlide(n) {
+      slides.forEach(s => s.classList.remove('active'));
+      dots.forEach(d => d.classList.remove('active'));
+      currentSlide = (n + slides.length) % slides.length;
+      slides[currentSlide].classList.add('active');
+      dots[currentSlide].classList.add('active');
+    }
+
+    document.querySelector('.next').addEventListener('click', () => showSlide(currentSlide + 1));
+    document.querySelector('.prev').addEventListener('click', () => showSlide(currentSlide - 1));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => showSlide(i)));
+
+    let auto = setInterval(() => showSlide(currentSlide + 1), 7000);
+    document.querySelector('.slider').addEventListener('mouseenter', () => clearInterval(auto));
+    document.querySelector('.slider').addEventListener('mouseleave', () => auto = setInterval(() => showSlide(currentSlide + 1), 7000));
+
+    // Navbar scroll
+    window.addEventListener('scroll', () => {
+      document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+      </script>
+    </body>
+  </html>

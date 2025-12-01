@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wonishka Hotel Booking</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #ffffff;
+            color: #000000;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+      
+            background: 
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 60px,
+                    rgba(0, 0, 0, 0.01) 60px,
+                    rgba(0, 0, 0, 0.01) 120px
+                );
+            animation: backgroundMove 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes backgroundMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(60px, 60px); }
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: #ffffff;
+            padding: 60px;
+            border-radius: 24px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.12),
+                0 8px 20px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            position: relative;
+            z-index: 1;
+            animation: containerFadeIn 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+            border: 1px solid rgba(210, 41, 41, 0.06);
+        }
+
+        @keyframes containerFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #000 0%, #444 50%, #000 100%);
+            border-radius: 24px 24px 0 0;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 45px;
+            padding-bottom: 30px;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #000, transparent);
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #000 0%, #333 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 24px;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #000 0%, #444 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: #666;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group {
+            margin-bottom: 28px;
+            position: relative;
+            animation: slideIn 0.6s ease-out backwards;
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.15s; }
+        .form-group:nth-child(3) { animation-delay: 0.2s; }
+        .form-group:nth-child(4) { animation-delay: 0.25s; }
+        .form-group:nth-child(5) { animation-delay: 0.3s; }
+        .form-group:nth-child(6) { animation-delay: 0.35s; }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #222;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            transition: color 0.3s ease;
+        }
+
+        .form-group:focus-within label {
+            color: #000;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            background: #fafafa;
+            color: #000;
+            transition: all 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+            font-weight: 500;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #aaa;
+            font-weight: 400;
+        }
+
+        input:hover, select:hover, textarea:hover {
+            background: #ffffff;
+            border-color: #d0d0d0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #000;
+            background: #ffffff;
+            box-shadow: 
+                0 0 0 4px rgba(0, 0, 0, 0.06),
+                0 8px 24px rgba(0, 0, 0, 0.08);
+            transform: translateY(-3px);
+        }
+
+        select {
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg width='16' height='10' viewBox='0 0 16 10' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L8 8L15 1' stroke='%23000000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 20px center;
+            padding-right: 50px;
+            appearance: none;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+            line-height: 1.6;
+        }
+
+        .button-wrapper {
+            margin-top: 35px;
+            animation: slideIn 0.6s ease-out 0.4s backwards;
+        }
+
+        button {
+            width: 100%;
+            padding: 18px;
+            background: #d4af36;
+            background-size: 200% 200%;
+            color: #161515;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            box-shadow: 
+                0 8px 20px rgba(0, 0, 0, 0.2),
+                0 2px 6px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:hover {
+            background-position: 100% 0;
+            box-shadow: 
+                0 12px 32px rgba(0, 0, 0, 0.3),
+                0 4px 12px rgba(0, 0, 0, 0.2);
+            transform: translateY(-3px);
+        }
+
+        button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        button:active {
+            transform: translateY(-1px);
+            box-shadow: 
+                0 6px 16px rgba(0, 0, 0, 0.2),
+                0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .success-message {
+            display: none;
+            padding: 50px 40px;
+            text-align: center;
+            background: linear-gradient(135deg, #fafafa 0%, #ffffff 100%);
+            border-radius: 16px;
+            border: 2px solid #e8e8e8;
+            margin-top: 30px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .success-message.show {
+            display: block;
+            animation: successSlide 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+
+        @keyframes successSlide {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #000 0%, #2a2a2a 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 25px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            animation: iconPop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.3s backwards;
+        }
+
+        @keyframes iconPop {
+            0% {
+                transform: scale(0) rotate(-180deg);
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .success-message h2 {
+            font-size: 28px;
+            margin-bottom: 12px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .success-message p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .decorative-dots {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+            border-radius: 24px;
+        }
+
+        .dot {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: rgba(0, 0, 0, 0.03);
+            border-radius: 50%;
+        }
+
+        .dot:nth-child(1) { top: 20%; left: 5%; animation: float 6s ease-in-out infinite; }
+        .dot:nth-child(2) { top: 60%; right: 5%; animation: float 8s ease-in-out infinite 1s; }
+        .dot:nth-child(3) { bottom: 20%; left: 10%; animation: float 7s ease-in-out infinite 2s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 45px 35px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .form-row {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 15px;
+            }
+
+            .container {
+                padding: 40px 28px;
+                border-radius: 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+            }
+
+            .logo {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+
+            .header {
+                margin-bottom: 35px;
+                padding-bottom: 25px;
+            }
+
+            .form-group {
+                margin-bottom: 24px;
+            }
+
+            input, select, textarea {
+                padding: 14px 18px;
+                font-size: 14px;
+            }
+
+            button {
+                padding: 16px;
+                font-size: 15px;
+            }
+
+            .success-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 36px;
+            }
+
+            .success-message {
+                padding: 40px 30px;
+            }
+
+            .success-message h2 {
+                font-size: 24px;
+            }
+
+            .success-message p {
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .container {
+                padding: 35px 22px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            input, select, textarea {
+                padding: 12px 16px;
+                font-size: 13px;
+                border-radius: 10px;
+            }
+
+            button {
+                padding: 14px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 350px) {
+            .container {
+                padding: 30px 18px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+         .btn-home {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #1e1e1e;
+    color: #ffffff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 16px;
+    border: 2px solid #3a3a3a;
+    transition: 0.3s ease;
+  }
+
+  .btn:hover {
+    background-color: #3a3a3a;
+    border-color: #555;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <a href="index.html" class="btn-home">Home</a>
+      <div class="decorative-dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+      <div class="header">
+        <div>
+          <img width="150" height="auto" src="images/weblogo.png">
+        </div>
+        <h1>Luxury Stay</h1>
+        <p class="subtitle">Book your unforgettable experience</p>
+      </div>
+      <form id="bookingForm">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <div class="input-wrapper">
+            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <div class="input-wrapper">
+            <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <div class="input-wrapper">
+            <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="checkin">Check-in Date</label>
+            <div class="input-wrapper">
+              <input type="date" id="checkin" name="checkin" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="checkout">Check-out Date</label>
+            <div class="input-wrapper">
+              <input type="date" id="checkout" name="checkout" required>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="guests">Number of Guests</label>
+            <div class="input-wrapper">
+              <select id="guests" name="guests" required>
+                <option value="">Select guests</option>
+                <option value="1">1 Guest</option>
+                <option value="2">2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5+ Guests</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="room">Room Type</label>
+            <div class="input-wrapper">
+              <select id="room" name="room" required>
+                <option value="">Select room type</option>
+                <option value="standard">Standard Room</option>
+                <option value="deluxe">Deluxe Room</option>
+                <option value="suite">Executive Suite</option>
+                <option value="penthouse">Penthouse</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="requests">Special Requests</label>
+          <div class="input-wrapper">
+            <textarea id="requests" name="requests" placeholder="Let us know about any special requirements, dietary restrictions, or preferences..."></textarea>
+          </div>
+        </div>
+        <div class="button-wrapper">
+          <button type="submit">Confirm Reservation</button>
+        </div>
+      </form>
+      <div class="success-message" id="successMessage">
+        <div class="success-icon">✓</div>
+        <h2>Reservation Confirmed!</h2>
+        <p>Thank you for choosing us. A confirmation email has been sent to your inbox with all the details.</p>
+      </div>
+    </div>
+    <script>
+        const form = document.getElementById('bookingForm');
+        const successMessage = document.getElementById('successMessage');
+        const checkinInput = document.getElementById('checkin');
+        const checkoutInput = document.getElementById('checkout');
+
+        const today = new Date().toISOString().split('T')[0];
+        checkinInput.setAttribute('min', today);
+
+        checkinInput.addEventListener('change', function() {
+            const checkinDate = new Date(this.value);
+            checkinDate.setDate(checkinDate.getDate() + 1);
+            const minCheckout = checkinDate.toISOString().split('T')[0];
+            checkoutInput.setAttribute('min', minCheckout);
+            
+            if (checkoutInput.value && checkoutInput.value <= this.value) {
+                checkoutInput.value = '';
+            }
+        });
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (checkoutInput.value <= checkinInput.value) {
+                alert('Check-out date must be after check-in date');
+                return;
+            }
+
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                checkin: checkinInput.value,
+                checkout: checkoutInput.value,
+                guests: document.getElementById('guests').value,
+                room: document.getElementById('room').value,
+                requests: document.getElementById('requests').value
+            };
+
+            console.log('Booking Details:', formData);
+
+            form.style.display = 'none';
+            successMessage.classList.add('show');
+
+            setTimeout(() => {
+                form.reset();
+                form.style.display = 'block';
+                successMessage.classList.remove('show');
+            }, 4000);
+        });
+    </script>
+  </body>
+</html>

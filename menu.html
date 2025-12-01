@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOTEL WONISHKA - Menu</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #ffffff;
+            color: #000000;
+            min-height: 100vh;
+            padding: 2rem;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(255, 107, 0, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 0, 128, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 60%, rgba(0, 255, 200, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.015;
+            z-index: 1;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' /%3E%3C/svg%3E");
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: slideDown 1s ease;
+        }
+
+        .header-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: linear-gradient(135deg, #ff6b00, #ff0080);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 30px rgba(255, 107, 0, 0.5);
+        }
+
+        h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            letter-spacing: -3px;
+            background: linear-gradient(135deg, #ffffff, #ff6b00, #ff0080);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 1rem 2rem;
+            background: rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            backdrop-filter: blur(10px);
+        }
+
+        .filter-btn:hover {
+            background: rgba(0, 0, 0, 0.05);
+            border-color: #ff6b00;
+            color: #000;
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #ff6b00, #ff0080);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 8px 30px rgba(255, 107, 0, 0.4);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .menu-card {
+            background: #ffffff;
+            border: 2px solid rgba(0, 0, 0, 0.08);
+            border-radius: 24px;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 107, 0, 0.05), rgba(255, 0, 128, 0.05));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            border-radius: 24px;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff6b00;
+            box-shadow: 0 20px 60px rgba(255, 107, 0, 0.15);
+        }
+
+        .menu-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-icon {
+            font-size: 4rem;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+            transition: transform 0.4s ease;
+        }
+
+        .menu-card:hover .card-icon {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .card-badge-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            align-items: flex-end;
+        }
+
+        .category-badge {
+            padding: 0.4rem 1rem;
+            background: rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #333;
+            backdrop-filter: blur(10px);
+        }
+
+        .new-badge,
+        .popular-badge {
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .new-badge {
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            color: #000;
+        }
+
+        .popular-badge {
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            color: #000;
+        }
+
+        .card-content {
+            flex: 1;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+            color: #000000;
+            letter-spacing: -1px;
+        }
+
+        .card-description {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.7;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .card-price {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff6b00, #ff0080);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-meta {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #ffd700;
+        }
+
+        .spice-indicator {
+            display: flex;
+            gap: 0.2rem;
+            padding: 0.4rem 0.8rem;
+            background: rgba(255, 68, 68, 0.2);
+            border: 1px solid rgba(255, 68, 68, 0.3);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .spice-level {
+            font-size: 1rem;
+        }
+
+        /* Featured cards */
+        .featured {
+            background: linear-gradient(135deg, rgba(255, 107, 0, 0.06), rgba(255, 0, 128, 0.06));
+            border-color: #ff6b00;
+            box-shadow: 0 10px 40px rgba(255, 107, 0, 0.12);
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .menu-card {
+            animation: fadeInUp 0.6s ease backwards;
+        }
+
+        .menu-card:nth-child(1) { animation-delay: 0.1s; }
+        .menu-card:nth-child(2) { animation-delay: 0.15s; }
+        .menu-card:nth-child(3) { animation-delay: 0.2s; }
+        .menu-card:nth-child(4) { animation-delay: 0.25s; }
+        .menu-card:nth-child(5) { animation-delay: 0.3s; }
+        .menu-card:nth-child(6) { animation-delay: 0.35s; }
+        .menu-card:nth-child(7) { animation-delay: 0.4s; }
+        .menu-card:nth-child(8) { animation-delay: 0.45s; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card-title {
+                font-size: 1.6rem;
+            }
+        }
+
+        /* Glow effects */
+        .glow-orange {
+            box-shadow: 0 0 20px rgba(255, 107, 0, 0.5);
+        }
+
+        .glow-pink {
+            box-shadow: 0 0 20px rgba(255, 0, 128, 0.5);
+        }
+
+        /* Hover glow on cards */
+        .menu-card:hover {
+            box-shadow: 
+                0 20px 60px rgba(255, 107, 0, 0.15),
+                0 0 40px rgba(255, 107, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="noise"></div>
+    <div class="container">
+        <header>
+            <div class="header-badge">🏔️ Premium Nepali Cuisine</div>
+            <h1>HOTEL WONISHKA</h1>
+            <p class="subtitle">Where Tradition Meets Innovation</p>
+        </header>
+
+        <div class="filter-tabs">
+            <button class="filter-btn active" data-filter="all">All Menu</button>
+            <button class="filter-btn" data-filter="traditional">Traditional</button>
+            <button class="filter-btn" data-filter="momos">Momos</button>
+            <button class="filter-btn" data-filter="curry">Curry</button>
+            <button class="filter-btn" data-filter="drinks">Drinks</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+            <!-- Menu items will be inserted here by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        const menuItems = [
+            {
+                icon: '🥟',
+                title: 'Steamed Momos',
+                description: 'Traditional Nepali dumplings filled with spiced vegetables or chicken, served with tangy tomato chutney',
+                price: '250',
+                category: 'traditional',
+                class: 'featured',
+                spicy: 2,
+                badge: 'popular',
+                rating: 4.8
+            },
+            {
+                icon: '🍛',
+                title: 'Dal Bhat',
+                description: 'Nepal\'s beloved comfort food - lentil soup with rice, vegetables, and pickles',
+                price: '350',
+                category: 'traditional',
+                class: '',
+                spicy: 1,
+                badge: 'popular',
+                rating: 4.9
+            },
+            {
+                icon: '🍗',
+                title: 'Chicken Curry',
+                description: 'Tender chicken in aromatic Himalayan spices',
+                price: '450',
+                category: 'curry',
+                class: '',
+                spicy: 3,
+                rating: 4.7
+            },
+            {
+                icon: '🥘',
+                title: 'Thukpa',
+                description: 'Hearty Tibetan noodle soup perfect for mountain evenings',
+                price: '300',
+                category: 'traditional',
+                class: '',
+                spicy: 1,
+                rating: 4.6
+            },
+            {
+                icon: '🍜',
+                title: 'Chow Mein',
+                description: 'Stir-fried noodles with vegetables and your choice of protein',
+                price: '280',
+                category: 'traditional',
+                class: '',
+                spicy: 2,
+                rating: 4.5
+            },
+            {
+                icon: '☕',
+                title: 'Masala Chai',
+                description: 'Traditional spiced tea brewed to perfection',
+                price: '100',
+                category: 'drinks',
+                class: '',
+                spicy: 0,
+                badge: 'new',
+                rating: 4.8
+            },
+            {
+                icon: '🥟',
+                title: 'Fried Momos',
+                description: 'Crispy golden momos with a spicy dipping sauce',
+                price: '280',
+                category: 'momos',
+                class: '',
+                spicy: 2,
+                rating: 4.7
+            },
+            {
+                icon: '🍲',
+                title: 'Goat Curry',
+                description: 'Slow-cooked goat meat in rich, aromatic curry',
+                price: '550',
+                category: 'curry',
+                class: 'featured',
+                spicy: 3,
+                rating: 4.9
+            },
+            {
+                icon: '🥗',
+                title: 'Achar Salad',
+                description: 'Fresh mixed vegetables with traditional Nepali pickle seasoning',
+                price: '180',
+                category: 'traditional',
+                class: '',
+                spicy: 2,
+                rating: 4.4
+            },
+            {
+                icon: '🧃',
+                title: 'Lassi',
+                description: 'Refreshing yogurt drink - sweet or salty',
+                price: '120',
+                category: 'drinks',
+                class: '',
+                spicy: 0,
+                rating: 4.6
+            }
+        ];
+
+        function renderMenu(filter = 'all') {
+            const grid = document.getElementById('menuGrid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? menuItems 
+                : menuItems.filter(item => item.category === filter);
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = `menu-card ${item.class}`;
+
+                const spiceIndicator = item.spicy > 0 
+                    ? `<div class="spice-indicator">${'<span class="spice-level">🌶️</span>'.repeat(item.spicy)}</div>`
+                    : '';
+
+                const badge = item.badge === 'new' 
+                    ? '<div class="new-badge">New</div>'
+                    : item.badge === 'popular'
+                    ? '<div class="popular-badge">Popular</div>'
+                    : '';
+
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div class="card-icon">${item.icon}</div>
+                        <div class="card-badge-container">
+                            <div class="category-badge">${item.category}</div>
+                            ${badge}
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">${item.title}</h3>
+                        <p class="card-description">${item.description}</p>
+                    </div>
+                    <div class="card-footer">
+                        <div class="card-price">रु ${item.price}</div>
+                        <div class="card-meta">
+                            <div class="rating">⭐ ${item.rating}</div>
+                            ${spiceIndicator}
+                        </div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                renderMenu(this.getAttribute('data-filter'));
+            });
+        });
+
+        // Initial render
+        renderMenu();
+    </script>
+</body>
+</html>
